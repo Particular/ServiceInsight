@@ -46,7 +46,7 @@ jobs:
         env:
           AZURE_KEY_VAULT_CLIENT_SECRET: ${{ secrets.AZURE_KEY_VAULT_CLIENT_SECRET }}
         run: dotnet build src/Setup --configuration Release
-      - name: Publish artifacts
+      - name: Upload artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
           name: assets
@@ -63,7 +63,7 @@ jobs:
               exit -1
           }
       - name: Attach artifacts to release
-        if: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
+        if: ${{ github.event_name == 'workflow_call' }}
         uses: particular/deployment-workflows/.github/actions/create-draft-release-with-assets@1.0.0
         with:
           asset-paths: "assets/"
