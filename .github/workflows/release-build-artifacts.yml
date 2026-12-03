@@ -81,6 +81,6 @@ jobs:
           }
       - name: Attach artifacts to release
         if: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
-        uses: particular/deployment-workflows/.github/actions/create-draft-release-with-assets@1.0.0
+        uses: Particular/deployment-workflows/.github/actions/create-draft-release-with-assets@1.0.0
         with:
           asset-paths: "assets/"
