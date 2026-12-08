@@ -9,7 +9,7 @@ env:
   DOTNET_NOLOGO: true
 jobs:
   generate-release-notes:
-    uses: Particular/deployment-workflows/.github/workflows/generate-release-notes.yml@1.0.0
+    uses: Particular/deployment-workflows/.github/workflows/generate-release-notes.yml@v1.0.0
     with:
       version: ${{ inputs.version }}
     secrets: inherit
