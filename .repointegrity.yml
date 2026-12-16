@@ -8,3 +8,6 @@ ignore:
    # Uses ApprovalTests.Wpf
   - test: DontUseAlternateApprovalTestFrameworks
     path: src/ServiceInsight.Tests/ServiceInsight.Tests.csproj
+   # Uses Serilog.Sinks.Observable
+  - test: ShouldNotReferenceDeprecatedPackages
+    path: src/ServiceInsight/ServiceInsight.csproj
